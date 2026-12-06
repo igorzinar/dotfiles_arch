@@ -81,13 +81,3 @@ nnoremap ]] :action MethodDown<CR>
 " =========================
 nnoremap <leader>ev :e ~/.ideavimrc<CR>
 nnoremap <leader>sv :write<CR>:action IdeaVim.ReloadVimRc.reload<CR>
-
-" =========================
-" TABS
-" =========================
-nnoremap <leader>c :action CloseActiveTab<CR>
-nnoremap <leader>ca :action CloseAllButActive<CR>
-
-" Use IdeaVim actions for tab switching
-nnoremap gt :action NextTab<CR>
-nnoremap gT :action PreviousTab<CR>

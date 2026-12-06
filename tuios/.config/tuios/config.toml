@@ -69,6 +69,15 @@ description = "Lazygit"
 width = "95%"
 height = "95%"
 
+# prefix+alt+v, not prefix+v: plain prefix+v is tuios's default "review".
+[[keybindings.command]]
+key = "prefix+alt+v"
+type = "scratch"
+command = "nvim"
+description = "Neovim"
+width = "95%"
+height = "95%"
+
 [[keybindings.command]]
 key = "prefix+alt+y"
 type = "scratch"
