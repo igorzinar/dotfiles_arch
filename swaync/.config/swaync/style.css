@@ -1,0 +1,122 @@
+/* SwayNotificationCenter: Catppuccin Mocha, to match waybar and hyprland.
+   Keeps swaync's own layout (imported below) and changes only colours,
+   font and shapes. Written for swaync 0.11+ (GTK 4, CSS variables). */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  /* Catppuccin Mocha */
+  --cc-bg: rgba(17, 17, 27, 0.94);            /* crust */
+  --noti-bg: 30, 30, 46;                      /* base, as r, g, b */
+  --noti-bg-alpha: 0.96;
+  --noti-bg-darker: #181825;                  /* mantle */
+  --noti-bg-hover: #313244;                   /* surface0 */
+  --noti-bg-focus: rgba(49, 50, 68, 0.6);
+  --noti-border-color: #45475a;               /* surface1 */
+  --noti-close-bg: #313244;
+  --noti-close-bg-hover: #f38ba8;             /* red */
+  --text-color: #cdd6f4;                      /* text */
+  --text-color-disabled: #6c7086;             /* overlay0 */
+  --bg-selected: #cba6f7;                     /* mauve */
+
+  --border-radius: 10px;                      /* = hyprland rounding */
+  --notification-icon-size: 48px;
+  --font-size-summary: 15px;
+  --font-size-body: 14px;
+  --notification-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+
+  --mpris-album-art-overlay: rgba(17, 17, 27, 0.65);
+}
+
+notificationwindow, .control-center {
+  font-family: "Cascadia Code NF";
+}
+
+/* ---- Popups ---- */
+
+.notification-row .notification-background .notification {
+  border: 1px solid #45475a;
+  border-left: 3px solid #cba6f7;             /* mauve accent */
+}
+
+.notification-row .notification-background .notification.low {
+  border-left-color: #6c7086;                 /* overlay0: quiet */
+}
+
+.notification-row .notification-background .notification.critical {
+  border: 1px solid #f38ba8;
+  border-left: 3px solid #f38ba8;             /* red */
+}
+
+/* Spacing: more room around the text (swaync's default is 4px) */
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 12px 14px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  margin: 4px 12px 4px 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box {
+  margin: 2px 0;
+}
+
+.notification-row .notification-background .notification .notification-alt-actions {
+  padding: 0 10px 10px 10px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  color: #cba6f7;                             /* mauve title */
+  margin-bottom: 4px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: #7f849c;                             /* overlay1 */
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: #bac2de;                             /* subtext1 */
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  background: #313244;
+  color: #cdd6f4;
+  border: none;
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: #45475a;
+  color: #cba6f7;
+}
+
+.notification-row .notification-background .notification progressbar progress {
+  background: #cba6f7;
+}
+
+/* ---- Control center (swaync-client -t) ---- */
+
+.control-center {
+  border: 1px solid #45475a;
+  padding: 6px;
+}
+
+.widget-title > label {
+  color: #cba6f7;
+  font-size: 1.2rem;
+}
+
+.widget-title > button {
+  background: #313244;
+  color: #cdd6f4;
+  border: none;
+}
+
+.widget-title > button:hover {
+  background: #f38ba8;
+  color: #11111b;
+}
+
+.widget-dnd switch:checked {
+  background: #cba6f7;
+}

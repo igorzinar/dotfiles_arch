@@ -3,7 +3,7 @@
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["hyprland/window"],
   "modules-right": [
-    "mpris",
+    "group/media",
     "privacy",
     "custom/eye",
     "tray",
@@ -15,7 +15,8 @@
     "battery",
     "power-profiles-daemon",
     "group/hardware",
-    "clock"
+    "clock",
+    "custom/notification"
   ],
 
   // --- Hardware drawer: CPU always visible, hover reveals RAM / disk / GPU.
@@ -59,6 +60,28 @@
     "exec": "~/.config/waybar/scripts/disk.sh",
     "format": "<span size='13000' foreground='#f38ba8'>󰋊  </span>{}",
     "on-click": "kitty -e yazi ~/"
+  },
+
+  // Notification centre (swaync). Click: open/close the panel.
+  // Right-click: do not disturb. The bell gets a dot when something is unread.
+  "custom/notification": {
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "escape": true,
+    "format": "<span size='17000'>{icon}</span>",
+    "format-icons": {
+      "none": "󰂚",
+      "notification": "󰂞",
+      "dnd-none": "󰂛",
+      "dnd-notification": "󰂛",
+      "inhibited-none": "󰂚",
+      "inhibited-notification": "󰂞",
+      "dnd-inhibited-none": "󰂛",
+      "dnd-inhibited-notification": "󰂛"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
   },
 
   "clock": {
@@ -167,12 +190,59 @@
     "on-click": "kitty -e btop"
   },
 
-  "mpris": {
-    "format": "<span size='13000' foreground='#cba6f7'>󰎈 </span>{artist} - {title}",
-    "format-paused": "<span size='13000' foreground='#cba6f7'> </span>{artist} - {title}",
-    "max-length": 20,
-    "tooltip-format": "{player} | {status}\n{title}\n{artist} "
+  // --- Media drawer: song always visible, hover reveals the buttons.
+  // Any MPRIS player: VLC, Spotify, browsers, mpv (needs mpv-mpris).
+  // Hides when nothing plays. Needs playerctl; `playerctld daemon` (started in
+  // hyprland.conf) makes the bar, buttons and media keys follow the same player.
+  "group/media": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "media-button",
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "mpris", // always visible: the song
+      "custom/media-prev",
+      "custom/media-play",
+      "custom/media-next"
+    ]
   },
+
+  "mpris": {
+    "format": "<span size='13000' foreground='#cba6f7'>󰎈 </span>{dynamic}",
+    "format-paused": "<span size='13000' foreground='#cba6f7'>󰏤 </span>{dynamic}",
+    "dynamic-order": ["artist", "title"],
+    "dynamic-separator": " - ",
+    "dynamic-len": 35,
+    // To hide a YouTube tab etc.: "ignored-players": ["firefox", "chromium"],
+    "tooltip-format": "{player} | {status}\n{title}\n{artist}\n\nClick: play/pause   Right-click: next player\nScroll: player volume",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctld shift",
+    "on-scroll-up": "playerctl volume 0.05+",
+    "on-scroll-down": "playerctl volume 0.05-"
+  },
+
+  "custom/media-prev": {
+    "format": "󰒮",
+    "tooltip": false,
+    "on-click": "playerctl previous"
+  },
+
+  // Icon follows the player (scripts/media-status.sh): 󰏤 while playing, 󰐊 paused
+  "custom/media-play": {
+    "exec": "~/.config/waybar/scripts/media-status.sh",
+    "return-type": "json",
+    "restart-interval": 5,
+    "on-click": "playerctl play-pause"
+  },
+
+  "custom/media-next": {
+    "format": "󰒭",
+    "tooltip": false,
+    "on-click": "playerctl next"
+  },
+
   // One nvidia-smi call, skipped while the GPU sleeps (see scripts/gpu.sh)
   "custom/gpu": {
     "interval": 5,
