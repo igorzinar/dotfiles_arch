@@ -259,6 +259,9 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 	hl.exec_cmd("systemctl --user start hyprland-session.target")
 	hl.exec_cmd("hyprsunset --temperature 5000K")
+	-- Tracks the last active media player, so waybar, its buttons and the media
+	-- keys (playerctl) all control the same one. Ships with playerctl.
+	hl.exec_cmd("playerctld daemon")
 end)
 
 hl.on("hyprland.shutdown", function()
@@ -305,6 +308,9 @@ hl.config({
 		force_default_wallpaper = -1,
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
+		-- When an app asks for focus (e.g. clicking a Chrome notification), go to
+		-- its workspace and focus it, instead of only marking the workspace urgent.
+		focus_on_activate = true,
 	},
 
 	input = {
@@ -357,6 +363,16 @@ hl.bind(mainModShift .. " + F1", hl.dsp.exec_cmd("pkill hyprsunset; hyprsunset -
 hl.bind(mainModShift .. " + F2", hl.dsp.exec_cmd("pkill hyprsunset; hyprsunset --temperature 5000K"))
 hl.bind(mainModShift .. " + F3", hl.dsp.exec_cmd("pkill hyprsunset; hyprsunset --temperature 3500K"))
 hl.bind(mainModShift .. " + F4", hl.dsp.exec_cmd("pkill hyprsunset"))
+
+-- Volume and media keys (were only in the old hyprland.conf)
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
 
 --------------------------------------------------------------------------------
 -- 7. WORKSPACE GENERATION LOOP (0-9)
