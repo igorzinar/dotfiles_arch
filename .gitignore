@@ -1,2 +1,9 @@
 /.devcontainer
-/.devcontainer
+
+# Secrets must never be committed (belt and braces: they live in ~/.secrets)
+*ntfy-token*
+*web-password*
+.secrets/
+
+# Self-hosted ntfy setup notes: local only, not in git
+/selfhost/

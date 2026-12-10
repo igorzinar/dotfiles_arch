@@ -7,6 +7,10 @@
 #
 # Mostly defaults; see `tuios keybinds doctor` for binding clashes.
 
+# Machine-only settings that stay out of git (ntfy push notifications and
+# their token). "?" = optional: a machine without the file just skips it.
+include = ["?~/.secrets/tuios/notify.toml"]
+
 [startup]
 tiled = true
 daemon = true
