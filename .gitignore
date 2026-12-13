@@ -7,3 +7,23 @@
 
 # Self-hosted ntfy setup notes: local only, not in git
 /selfhost/
+
+# GPG / pass: never commit key material, backups or the password store
+*.secret.asc
+gpg-backup-*/
+revocation.rev
+.gnupg/
+.password-store/
+
+# Generic secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ecdsa
+id_ed25519
+id_ed25519_sk
+
+# Temporary note handoff (move to Obsidian, then delete)
+/_obsidian-handoff/
