@@ -198,6 +198,7 @@
 local terminal = "kitty"
 local filemanager = "nautilus"
 local menu = "wofi --show drun --parse-cache"
+local passmenu = os.getenv("HOME") .. "/.config/hypr/scripts/pass-picker.sh"
 
 local mainMod = "SUPER"
 local mainModShift = "SUPER + SHIFT"
@@ -341,6 +342,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("hyprctl dispatch exit"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(filemanager))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("hyprctl dispatch togglefloating"))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(mainModShift .. " + P", hl.dsp.exec_cmd(passmenu))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprctl dispatch pseudo"))
 hl.bind(mainMod .. " + BACKSLASH", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("hyprctl dispatch fullscreen 0"))
