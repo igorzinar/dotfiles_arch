@@ -1,12 +1,12 @@
-#!/bin/bash
-status=$(playerctl status 2>/dev/null)
+#!/usr/bin/env bash
+# Song line for hyprlock. Prints nothing unless something is playing.
+[ "$(playerctl status 2>/dev/null)" = "Playing" ] || exit 0
 
-if [ "$status" = "Playing" ]; then
-    # Gets Artist - Title and truncates to 30 chars with "..."
-    info=$(playerctl metadata --format "{{ artist }} - {{ title }}" 2>/dev/null)
-    echo "$info" | sed -E 's/^(.{30}).+/\1.../' | sed "s/^/󰎈 /"
-elif [ "$status" = "Paused" ]; then
-    echo "󰏤 Paused"
-else
-    echo ""
-fi
+artist=$(playerctl metadata artist 2>/dev/null)
+title=$(playerctl metadata title 2>/dev/null)
+song="${artist:+$artist - }$title"
+[ -n "$song" ] || exit 0
+[ "${#song}" -gt 40 ] && song="${song:0:40}..."
+
+# hyprlock reads labels as Pango markup, so a plain "&" or "<" would break it
+printf '%s\n' "󰎈 $song" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
