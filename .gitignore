@@ -27,3 +27,4 @@ id_ed25519_sk
 
 # Temporary note handoff (move to Obsidian, then delete)
 /_obsidian-handoff/
+/devcontainer-template

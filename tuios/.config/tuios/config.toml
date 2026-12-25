@@ -24,6 +24,15 @@ show_ram = false
 dock_compact = true
 dock_mode_split_letter = true
 
+# Workspace tabs in the same colours as the Waybar workspaces (Catppuccin Mocha):
+# the current one is filled mauve, the others are grey.
+[dock.tabs]
+active_bg = "#cba6f7"   # mauve
+active_fg = "#11111b"   # crust
+inactive_bg = "#313244" # surface0
+inactive_fg = "#a6adc8" # subtext0
+active_underline = false
+
 [appearance.sidebar]
 editor = "nvim"
 width = 30
