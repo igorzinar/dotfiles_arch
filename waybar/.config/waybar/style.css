@@ -16,10 +16,11 @@ window#waybar {
     border-bottom: 1px solid @overlay1;
 }
 
+/* Focused window: plain grey text, no box */
 #window {
-    margin: 8px;
-    padding-left: 8;
-    padding-right: 8;
+    margin: 0 2px;
+    padding: 0 8px;
+    color: @overlay1;
 }
 
 button {
@@ -34,69 +35,120 @@ button:hover {
     border-top: 2px solid @mauve;
 }
 
-#workspaces button {
-    padding: 0 4px;
+/* ---------- Workspaces: one box, the current workspace is filled ---------- */
+#workspaces {
+    background-color: @surface0;
+    border-radius: 8px;
+    padding: 0 3px;
+    margin: 3px 2px;
 }
 
-#workspaces button.focused {
-    background-color: rgba(0, 0, 0, 0.3);
-    color: @rosewater;
-    border-top: 2px solid @rosewater;
+#workspaces button {
+    min-width: 18px;
+    padding: 0 5px;
+    margin: 4px 1px;
+    border-radius: 6px;
+    color: @subtext0;
+}
+
+#workspaces button:hover {
+    background: @surface2;
+    border: none;
+    color: @text;
 }
 
 #workspaces button.active {
-    background-color: rgba(0, 0, 0, 0.3);
-    color: @mauve;
-    border-top: 2px solid @mauve;
+    background: @mauve;
+    color: @crust;
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+    background: @red;
+    color: @crust;
 }
-#group-hardware,
-#custom-eye,
-#custom-gpu,
-#custom-disk,
-#pulseaudio,
-#clock,
-#battery,
+
+/* ---------- Module boxes ----------
+   Change box spacing here once. A group's id is the part after "group/"
+   ("group/time" -> #time). #media is left out on purpose: it would show as an
+   empty box when nothing plays, so #mpris gets the box instead. */
+#system,
+#hardware,
+#connections,
+#power,
+#controls,
+#time,
+#mpris {
+    background-color: @surface0;
+    border-radius: 8px;
+    padding: 0 3px;
+    margin: 3px 2px;
+}
+
+#mpris {
+    padding: 0 8px;
+}
+
+/* Modules inside a box: no background of their own */
+#tray,
+#language,
 #cpu,
 #memory,
-#disk,
-#temperature,
-#backlight,
-#backlight-slider,
-#wireplumber,
-#tray,
+#custom-disk,
+#custom-gpu,
 #network,
-#mode,
-#scratchpad {
-  margin-top: 2px;
-  margin-bottom: 2px;
-  margin-left: 4px;
-  margin-right: 4px;
-  padding-left: 4px;
-  padding-right: 4px;
+#bluetooth,
+#battery,
+#power-profiles-daemon,
+#custom-eye,
+#backlight,
+#pulseaudio,
+#clock,
+#custom-notification {
+    background: transparent;
+    border-radius: 6px;
+    margin: 0;
+    padding: 0 5px;
+}
+
+#brightness,
+#volume {
+    border-radius: 6px;
+}
+
+/* Hover shows which parts open */
+#hardware:hover,
+#brightness:hover,
+#volume:hover {
+    background-color: @surface1;
 }
 
 #clock {
     color: @maroon;
-    border-bottom: 2px solid @maroon;
 }
 
 #clock.date {
     color: @mauve;
-    border-bottom: 2px solid @mauve;
 }
 
 #pulseaudio {
     color: @blue;
-    border-bottom: 2px solid @blue;
+}
+
+#pulseaudio.muted {
+    color: @overlay0;
+}
+
+#bluetooth {
+    color: @sapphire;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @overlay0;
 }
 
 #network {
     color: @yellow;
-    border-bottom: 2px solid @yellow;
 }
 
 #idle_inhibitor {
@@ -110,12 +162,6 @@ button:hover {
 
 #battery {
     color: @green;
-    border-bottom: 2px solid @green;
-}
-
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left>widget:first-child>#workspaces {
-    margin-left: 0;
 }
 
 /* If workspaces is the rightmost module, omit right margin */
@@ -131,18 +177,7 @@ button:hover {
 }
 
 
-/* Styling for the Hardware Group */
-#group-hardware {
-    background-color: @surface0; /* Uses your Catppuccin surface color */
-    border-radius: 12px;
-    border: 1px solid @surface1;
-}
-
-/* Modules inside the hardware drawer */
 #cpu, #memory, #custom-disk, #custom-gpu {
-    background: transparent;
-    border: none;
-    margin: 0 4px;
     color: @text;
 }
 
@@ -161,10 +196,6 @@ button:hover {
     color: @overlay0;
 }
 
-/* Hover effect to show the drawer is interactive */
-#group-hardware:hover {
-    background-color: @surface1;
-}
 #privacy {
     background-color: @surface0;
     padding: 0 8px;
@@ -188,56 +219,49 @@ button:hover {
 
 #custom-eye {
     color: @peach;
-    border-bottom: 2px solid @peach;
 }
 
 /* Эффект при наведении, как у твоих кнопок */
 #custom-eye:hover {
     background-color: rgba(0, 0, 0, 0.3);
     color: @rosewater;
-    border-top: 2px solid @rosewater;
 }
 
-/* ---------- Brightness drawer ---------- */
-
-#group-brightness {
-    background-color: @surface0;
-    border-radius: 12px;
-    border: 1px solid @surface1;
-    margin: 4px 2px;
-    padding: 0 4px;
-}
-
-#group-brightness:hover {
-    background-color: @surface1;
-}
+/* ---------- Brightness and volume drawers ---------- */
 
 #backlight {
-    background: transparent;
-    border: none;
     color: @yellow;
 }
 
-/* The GTK scale revealed inside the drawer */
-#backlight-slider {
+/* The GTK scales revealed inside the drawers */
+#backlight-slider,
+#pulseaudio-slider {
     min-width: 110px;
     margin: 0 8px 0 4px;
     padding: 0;
 }
 
-#backlight-slider trough {
+#backlight-slider trough,
+#pulseaudio-slider trough {
+    min-width: 100px; /* without a size here the slider can collapse to 0 */
     min-height: 6px;
     border-radius: 3px;
     background-color: @surface2;
 }
 
-#backlight-slider highlight {
+#backlight-slider highlight,
+#pulseaudio-slider highlight {
     min-height: 6px;
     border-radius: 3px;
     background-color: @yellow;
 }
 
-#backlight-slider slider {
+#pulseaudio-slider highlight {
+    background-color: @blue;
+}
+
+#backlight-slider slider,
+#pulseaudio-slider slider {
     min-height: 14px;
     min-width: 14px;
     margin: -5px;
@@ -247,49 +271,39 @@ button:hover {
     border: none;
 }
 
-#backlight-slider slider:hover {
+#backlight-slider slider:hover,
+#pulseaudio-slider slider:hover {
     background-color: @rosewater;
 }
 
 /* ---------- Power profile ---------- */
 
-#power-profiles-daemon {
-    margin: 2px 4px;
-    padding: 0 6px;
-}
-
 #power-profiles-daemon.performance {
     color: @red;
-    border-bottom: 2px solid @red;
 }
 
 #power-profiles-daemon.balanced {
     color: @blue;
-    border-bottom: 2px solid @blue;
 }
 
 #power-profiles-daemon.power-saver {
     color: @green;
-    border-bottom: 2px solid @green;
 }
 
 /* ---------- Media drawer (song + prev / play / next) ---------- */
 
 #mpris {
-    margin: 2px 4px;
-    padding: 0 4px;
     color: @mauve;
-    border-bottom: 2px solid @mauve;
 }
 
 #mpris.paused {
     color: @overlay1;
-    border-bottom-color: @overlay1;
 }
 
 #custom-media-prev,
 #custom-media-play,
 #custom-media-next {
+    font-size: 24px;
     margin: 2px 0;
     padding: 0 6px;
     color: @mauve;
@@ -305,17 +319,13 @@ button:hover {
 /* ---------- Notification bell (swaync) ---------- */
 
 #custom-notification {
-    margin: 2px 6px 2px 4px;
-    padding: 0 6px;
     color: @lavender;
-    border-bottom: 2px solid @lavender;
 }
 
 /* Unread notifications */
 #custom-notification.notification,
 #custom-notification.inhibited-notification {
     color: @peach;
-    border-bottom-color: @peach;
 }
 
 /* Do not disturb */
@@ -324,7 +334,6 @@ button:hover {
 #custom-notification.dnd-inhibited-none,
 #custom-notification.dnd-inhibited-notification {
     color: @overlay0;
-    border-bottom-color: @overlay0;
 }
 
 #custom-notification:hover {

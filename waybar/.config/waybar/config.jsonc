@@ -1,23 +1,55 @@
 {
+  // Icon size: size='20000' (1024 = 1pt). rise='-2500' lowers the icon so it lines
+  // up with the text next to it; change both together.
   "position": "top",
-  "modules-left": ["hyprland/workspaces"],
-  "modules-center": ["hyprland/window"],
+  "height": 40, // minimum: the bar grows if the icons need more
+  // Left: where you are and what is playing. Centre: time and notifications.
+  // Right: status first, the controls you use most next to the corner.
+  "modules-left": ["hyprland/workspaces", "group/media", "hyprland/window"],
+  "modules-center": ["group/time"],
   "modules-right": [
-    "group/media",
     "privacy",
-    "custom/eye",
-    "tray",
-    "hyprland/language",
-    "keyboard-state",
-    "network",
-    "group/brightness",
-    "pulseaudio",
-    "battery",
-    "power-profiles-daemon",
+    "group/system",
     "group/hardware",
-    "clock",
-    "custom/notification"
+    "group/connections",
+    "group/power",
+    "group/controls"
   ],
+
+  // Focused window: the app's own icon + title. The icon shows which browser it
+  // is, so the browser name is cut from the end of the title.
+  "hyprland/window": {
+    "format": "{title}",
+    "icon": true,
+    "icon-size": 22,
+    "max-length": 40,
+    "rewrite": {
+      "(.*) - (Brave|Google Chrome|Chromium)": "$1"
+    }
+  },
+
+  // --- Boxes: modules that belong together share one box (see style.css) ---
+  "group/system": {
+    "orientation": "horizontal",
+    "modules": ["tray", "hyprland/language"]
+  },
+  "group/connections": {
+    "orientation": "horizontal",
+    "modules": ["network", "bluetooth"]
+  },
+  "group/power": {
+    "orientation": "horizontal",
+    "modules": ["battery", "power-profiles-daemon"]
+  },
+  // Brightness and volume are drawers of their own: hover shows the slider
+  "group/controls": {
+    "orientation": "horizontal",
+    "modules": ["custom/eye", "group/brightness", "group/volume"]
+  },
+  "group/time": {
+    "orientation": "horizontal",
+    "modules": ["clock", "custom/notification"]
+  },
 
   // --- Hardware drawer: CPU always visible, hover reveals RAM / disk / GPU.
   // Turns peach at warning and red at critical load, so you notice without hovering.
@@ -58,7 +90,7 @@
     "interval": 60,
     "return-type": "json",
     "exec": "~/.config/waybar/scripts/disk.sh",
-    "format": "<span size='13000' foreground='#f38ba8'>󰋊  </span>{}",
+    "format": "<span size='20000' rise='-2500' foreground='#f38ba8'>󰋊</span> {}",
     "on-click": "kitty -e yazi ~/"
   },
 
@@ -69,7 +101,7 @@
     "exec": "swaync-client -swb",
     "return-type": "json",
     "escape": true,
-    "format": "<span size='17000'>{icon}</span>",
+    "format": "<span size='20000'>{icon}</span>",
     "format-icons": {
       "none": "󰂚",
       "notification": "󰂞",
@@ -85,7 +117,7 @@
   },
 
   "clock": {
-    "format": "<span foreground='#f5c2e7'>   </span>{:%a %d %H:%M}",
+    "format": "<span size='20000' rise='-2500' foreground='#f5c2e7'></span> {:%a %d %H:%M}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
   "battery": {
@@ -93,19 +125,19 @@
       "warning": 30,
       "critical": 15
     },
-    "format": "<span size='13000' foreground='#a6e3a1'>{icon} </span> {capacity}%",
-    "format-warning": "<span size='13000' foreground='#B1E3AD'>{icon} </span> {capacity}%",
-    "format-critical": "<span size='13000' foreground='#E38C8F'>{icon} </span> {capacity}%",
-    "format-charging": "<span size='13000' foreground='#B1E3AD'> </span>{capacity}%",
-    "format-plugged": "<span size='13000' foreground='#B1E3AD'> </span>{capacity}%",
-    "format-alt": "<span size='13000' foreground='#B1E3AD'>{icon} </span> {time}",
-    "format-full": "<span size='13000' foreground='#B1E3AD'> </span>{capacity}%",
+    "format": "<span size='20000' rise='-2500' foreground='#a6e3a1'>{icon}</span> {capacity}%",
+    "format-warning": "<span size='20000' rise='-2500' foreground='#B1E3AD'>{icon}</span> {capacity}%",
+    "format-critical": "<span size='20000' rise='-2500' foreground='#E38C8F'>{icon}</span> {capacity}%",
+    "format-charging": "<span size='20000' rise='-2500' foreground='#B1E3AD'></span> {capacity}%",
+    "format-plugged": "<span size='20000' rise='-2500' foreground='#B1E3AD'></span> {capacity}%",
+    "format-alt": "<span size='20000' rise='-2500' foreground='#B1E3AD'>{icon}</span> {time}",
+    "format-full": "<span size='20000' rise='-2500' foreground='#B1E3AD'></span> {capacity}%",
     "format-icons": ["", "", "", "", ""],
     "tooltip-format": "{time}"
   },
   // Power profile (needs power-profiles-daemon running). Click: cycle profiles.
   "power-profiles-daemon": {
-    "format": "<span size='13000'>{icon}</span>",
+    "format": "<span size='20000'>{icon}</span>",
     "tooltip-format": "Power profile: {profile}\nDriver: {driver}\n\nClick: next profile",
     "tooltip": true,
     "format-icons": {
@@ -116,10 +148,10 @@
     }
   },
   "network": {
-    "format-wifi": "<span size='13000' foreground='#f5e0dc'>   </span>{essid}",
-    "format-ethernet": "<span size='13000' foreground='#f5e0dc'>󰤭   </span> Disconnected",
+    "format-wifi": "<span size='20000' rise='-2500' foreground='#f5e0dc'></span> {essid}",
+    "format-ethernet": "<span size='20000' rise='-2500' foreground='#f5e0dc'>󰤭</span> Disconnected",
     "format-linked": "{ifname} (No IP) ",
-    "format-disconnected": "<span size='13000' foreground='#f5e0dc'>   </span>Disconnected",
+    "format-disconnected": "<span size='20000' rise='-2500' foreground='#f5e0dc'></span> Disconnected",
     "tooltip-format-wifi": "Signal Strenght: {signalStrength}%"
   },
   // --- Brightness drawer: icon+% always visible, slider slides out on hover ---
@@ -138,7 +170,7 @@
 
   "backlight": {
     "device": "intel_backlight",
-    "format": "<span size='13000' foreground='#f9e2af'>{icon} </span>{percent}%",
+    "format": "<span size='20000' rise='-2500' foreground='#f9e2af'>{icon}</span> {percent}%",
     "format-icons": ["󰃞", "󰃟", "󰃠"],
     "tooltip-format": "Brightness: {percent}%\nScroll or drag the slider to adjust",
     "scroll-step": 5,
@@ -153,11 +185,46 @@
     "orientation": "horizontal"
   },
 
+  // --- Bluetooth: icon, plus the number of connected devices. Click: blueman ---
+  "bluetooth": {
+    "format": "<span size='20000'>󰂯</span>",
+    "format-off": "<span size='20000'>󰂲</span>",
+    "format-disabled": "<span size='20000'>󰂲</span>",
+    "format-no-controller": "", // no adapter: hide the module
+    "format-connected": "<span size='20000' rise='-2500'>󰂱</span> {num_connections}",
+    "tooltip-format": "Bluetooth: {status}\nClick: devices",
+    "tooltip-format-connected": "{device_enumerate}\n\nClick: devices",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
+    "on-click": "blueman-manager"
+  },
+
+  // --- Volume drawer: icon+% always visible, slider slides out on hover ---
+  "group/volume": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "volume-slider",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "pulseaudio", // always visible: icon + percentage
+      "pulseaudio/slider" // revealed on hover
+    ]
+  },
+
+  // Same max as "max-volume" below, so the slider can show volumes over 100%
+  "pulseaudio/slider": {
+    "min": 0,
+    "max": 150,
+    "orientation": "horizontal"
+  },
+
   "pulseaudio": {
-    "format": "{icon}  {volume}%",
-    "format-muted": "",
+    "format": "<span size='20000' rise='-2500'>{icon}</span> {volume}%",
+    "format-muted": "<span size='20000'></span>",
     "format-icons": {
-      "default": ["", "", " "]
+      "default": ["", "", ""]
     },
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "max-volume": 150,
@@ -166,7 +233,7 @@
     "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
   },
   "hyprland/language": {
-    "format": "  {} ",
+    "format": "<span size='20000' rise='-2500'></span> {}",
     "format-ru": "RU",
     "format-en": "US"
   },
@@ -176,7 +243,7 @@
   },
   "cpu": {
     "interval": 3,
-    "format": "<span size='13000' foreground='#fab387'>  </span>{usage}%",
+    "format": "<span size='20000' rise='-2500' foreground='#fab387'></span> {usage}%",
     "states": { "warning": 70, "critical": 90 },
     "tooltip-format": "CPU: {usage}%   Load: {load}\nHover: RAM / disk / GPU\nClick: btop",
     "on-click": "kitty -e btop"
@@ -184,7 +251,7 @@
 
   "memory": {
     "interval": 5,
-    "format": "<span size='13000' foreground='#94e2d5'>  </span>{percentage}%",
+    "format": "<span size='20000' rise='-2500' foreground='#94e2d5'></span> {percentage}%",
     "states": { "warning": 80, "critical": 90 },
     "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB\nSwap: {swapUsed:0.1f} / {swapTotal:0.1f} GiB\nClick: btop",
     "on-click": "kitty -e btop"
@@ -210,8 +277,8 @@
   },
 
   "mpris": {
-    "format": "<span size='13000' foreground='#cba6f7'>󰎈 </span>{dynamic}",
-    "format-paused": "<span size='13000' foreground='#cba6f7'>󰏤 </span>{dynamic}",
+    "format": "<span size='20000' rise='-2500' foreground='#cba6f7'>󰎈</span> {dynamic}",
+    "format-paused": "<span size='20000' rise='-2500' foreground='#cba6f7'>󰏤</span> {dynamic}",
     "dynamic-order": ["artist", "title"],
     "dynamic-separator": " - ",
     "dynamic-len": 35,
@@ -248,12 +315,12 @@
     "interval": 5,
     "return-type": "json",
     "exec": "~/.config/waybar/scripts/gpu.sh",
-    "format": "<span size='13000' foreground='#89b4fa'>󰾲  </span>{}",
+    "format": "<span size='20000' rise='-2500' foreground='#89b4fa'>󰾲</span> {}",
     "on-click": "kitty -e nvtop"
   },
 
   "custom/eye": {
-    "format": "<span size='13000' foreground='#fab387'>{icon}</span>",
+    "format": "<span size='20000' foreground='#fab387'>{icon}</span>",
     "format-icons": ["󰛨"],
     "tooltip": true,
     "tooltip-format": "ЛКМ: 5000K (Комфорт)\nПКМ: Выключить защиту\n\nНе забывай капать Hylo Comod!",
